@@ -1,0 +1,71 @@
+create database market4
+go
+use market4;
+go
+create table urun(
+urun_id int primary key,
+urun_adi int,
+satis_fiyati nchar(20),
+
+alis_fiyati nchar(20));
+create table firma(
+firma_id int primary key,
+firma_adi int,
+firma_adres int,
+muster_id int,
+firma_telefon nchar(20));
+create table siparis(
+siparis_id int primary key,
+kategori_id int,
+tarih int);
+create table musteri(
+muster_id int primary key,
+muster_telefon nchar(20),
+musteri_adres int,
+
+muster_ad_soyad int);
+create table kategori(
+kategori_id int primary key,
+kategori_adi int,
+urun_id int,
+kdv_orani nchar(20));
+
+
+
+insert into musteri1(musteri_numarasi,musteri_adi) values (5,'banu')
+alter table musteri1
+alter column musteri_tel_num int
+
+insert into  musteri1(musteri_numarasi,musteri_adi) values (1,'banu2')
+
+insert into  musteri1(musteri_numarasi,musteri_adi) values (2,'batu')
+insert into  musteri1(musteri_numarasi,musteri_adi) values (3,'elif')
+insert into  musteri1(musteri_numarasi,musteri_adi) values (4,'zehra')
+
+
+select * from musteri1
+where(musteri_adi='batu')
+
+create table borc(
+borc_id int primary key,
+borc_miktari smallmoney,
+musteri_numarasi int);
+
+insert into borc(borc_id,musteri_numarasi,borc_miktari) values (1,5,300)
+insert into borc(borc_id,musteri_numarasi,borc_miktari) values (2,2,10) 
+insert into borc(borc_id,musteri_numarasi,borc_miktari) values (3,4,900) 
+insert into borc(borc_id,musteri_numarasi,borc_miktari) values (4,1,10000)
+
+update borc
+SET borc_miktari=1800
+WHERE borc_id =4
+
+select * from borc
+where borc_id =4  
+
+
+
+
+
+
+
